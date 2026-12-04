@@ -1,0 +1,63 @@
+CREATE TABLE bronze.crm_cust_info (
+
+	cst_id INT,
+	cst_key NVARCHAR(50),
+	cst_firstname NVARCHAR(50),
+	cst_lastname NVARCHAR(50),
+	cst_material_status NVARCHAR(50),
+	cst_gndr NVARCHAR(50),
+	cst_create_date DATE
+)
+
+CREATE TABLE bronze.crm_prd_info
+(
+    prd_id       INT             NOT NULL,
+    prd_key      NVARCHAR(50)     NOT NULL,
+    prd_nm       NVARCHAR(255)    NULL,
+    prd_cost     INT             NULL,
+    prd_line     VARCHAR(50)     NULL,
+    prd_start_dt DATETIME        NULL,
+    prd_end_dt   DATETIME        NULL,
+
+);
+
+
+CREATE TABLE bronze.crm_sales_details
+(
+    sls_ord_num   NVARCHAR(50)    NOT NULL,
+    sls_prd_key   NVARCHAR(50)    NOT NULL,
+    sls_cust_id   INT            NOT NULL,
+    sls_order_dt  INT            NULL,
+    sls_ship_dt   INT            NULL,
+    sls_due_dt    INT            NULL,
+    sls_sales     INT            NULL,
+    sls_quantity  INT            NULL,
+    sls_price     INT            NULL
+);
+
+
+
+CREATE TABLE bronze.crp_az112
+(
+    CID     NVARCHAR(50)     NOT NULL,
+    BDATE   DATE            NULL,
+    GEN     NVARCHAR(50)     NULL
+);
+
+
+
+CREATE TABLE bronze.crp_loc_a101
+(
+    CID     NVARCHAR(50)     NOT NULL,
+    CNTRY   NVARCHAR(50)     NULL
+);
+
+
+
+CREATE TABLE bronze.crp_px_cat_g1v2
+(
+    ID              NVARCHAR(50)    NOT NULL,
+    CAT             NVARCHAR(50)    NULL,
+    SUBCAT          NVARCHAR(50)    NULL,
+    MAINTENANCE     NVARCHAR(50)    NULL
+);
