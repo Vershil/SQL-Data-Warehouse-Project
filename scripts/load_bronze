@@ -1,87 +1,137 @@
-CREATE OR ALTER PROCEDURE brone.load_bronze AS
+CREATE OR ALTER PROCEDURE bronze.load_bronze AS
 
 BEGIN
+    DECLARE @Start_time DATETIME, @end_time DATETIME, @batch_Start_time DATETIME, @batch_end_time DATETIME;
 
-    -- Cust_Info
-    truncate table bronze.crm_cust_info;
+    BEGIN TRY
+        SET @batch_start_time = GETDATE();
+        PRINT '=======================================================================';
+        PRINT 'Loading Bronze Layer';
+        PRINT '=======================================================================';
 
-    BULK INSERT bronze.crm_cust_info
-    FROM 'C:\Users\versh\Desktop\sql-data-warehouse-project\datasets\source_crm\cust_info.csv'
-    WITH (
-		    FIRSTROW = 2,
-		    FIELDTERMINATOR = ',',
-		    TABLOCK
-    );
+        PRINT '-----------------------------------------------------------------------';
+        PRINT 'Loading CRM Tables';
+        PRINT '-----------------------------------------------------------------------';
 
-    Select count(*) FROM bronze.crm_cust_info
+        -- Cust_Info
+        SET @start_time = GETDATE();
+        truncate table bronze.crm_cust_info;
 
-    -- PRD_INFO
-    TRUNCATE TABLE bronze.crm_prd_info;
+        BULK INSERT bronze.crm_cust_info
+        FROM 'C:\Users\versh\Desktop\sql-data-warehouse-project\datasets\source_crm\cust_info.csv'
+        WITH (
+		        FIRSTROW = 2,
+		        FIELDTERMINATOR = ',',
+		        TABLOCK
+        );
+        SET @end_time = GETDATE();
 
-    BULK INSERT bronze.crm_prd_info
-    FROM 'C:\Users\versh\Desktop\sql-data-warehouse-project\datasets\source_crm\prd_info.csv'
-    WITH (
-        FIRSTROW = 2,
-        FIELDTERMINATOR = ',',
-        TABLOCK
-    );
+        Select count(*) FROM bronze.crm_cust_info
 
-    SELECT COUNT(*) FROM bronze.crm_prd_info;
+        -- PRD_INFO
+        SET @start_time = GETDATE();
+        TRUNCATE TABLE bronze.crm_prd_info;
 
+        BULK INSERT bronze.crm_prd_info
+        FROM 'C:\Users\versh\Desktop\sql-data-warehouse-project\datasets\source_crm\prd_info.csv'
+        WITH (
+            FIRSTROW = 2,
+            FIELDTERMINATOR = ',',
+            TABLOCK
+        );
+        SET @end_time = GETDATE();
 
-    -- SALES_DETAILS
-    TRUNCATE TABLE bronze.crm_sales_details;
-
-    BULK INSERT bronze.crm_sales_details
-    FROM 'C:\Users\versh\Desktop\sql-data-warehouse-project\datasets\source_crm\sales_details.csv'
-    WITH (
-        FIRSTROW = 2,
-        FIELDTERMINATOR = ',',
-        TABLOCK
-    );
-
-    SELECT COUNT(*) FROM bronze.crm_sales_details;
-
-
-    -- CUST_AZ12
-    TRUNCATE TABLE bronze.erp_az112;
-
-    BULK INSERT bronze.erp_az112
-    FROM 'C:\Users\versh\Desktop\sql-data-warehouse-project\datasets\source_erp\CUST_AZ12.csv'
-    WITH (
-        FIRSTROW = 2,
-        FIELDTERMINATOR = ',',
-        TABLOCK
-    );
-
-    SELECT COUNT(*) FROM bronze.erp_az112;
+        SELECT COUNT(*) FROM bronze.crm_prd_info;
+        PRINT '>> Load Duration: ' + CAST( DATEDIFF(second, @start_time, @end_time) as NVARCHAR) + ' secound';
+        PRINT '>> ------------------';
 
 
-    -- LOC_A101
-    TRUNCATE TABLE bronze.erp_loc_a101;
+        -- SALES_DETAILS
+        SET @start_time = GETDATE();
+        TRUNCATE TABLE bronze.crm_sales_details;
 
-    BULK INSERT bronze.erp_loc_a101
-    FROM 'C:\Users\versh\Desktop\sql-data-warehouse-project\datasets\source_erp\LOC_A101.csv'
-    WITH (
-        FIRSTROW = 2,
-        FIELDTERMINATOR = ',',
-        TABLOCK
-    );
+        BULK INSERT bronze.crm_sales_details
+        FROM 'C:\Users\versh\Desktop\sql-data-warehouse-project\datasets\source_crm\sales_details.csv'
+        WITH (
+            FIRSTROW = 2,
+            FIELDTERMINATOR = ',',
+            TABLOCK
+        );
+        SET @end_time = GETDATE();
 
-    SELECT COUNT(*) FROM bronze.erp_loc_a101;
+        SELECT COUNT(*) FROM bronze.crm_sales_details;
+        PRINT '>> Load Duration: ' + CAST( DATEDIFF(second, @start_time, @end_time) as NVARCHAR) + ' secound';
+        PRINT '>> ------------------';
 
 
-    -- PX_CAT_G1V2
-    TRUNCATE TABLE bronze.erp_px_cat_g1v2;
+        -- CUST_AZ12
+        SET @start_time = GETDATE();
+        TRUNCATE TABLE bronze.erp_az112;
 
-    BULK INSERT bronze.erp_px_cat_g1v2
-    FROM 'C:\Users\versh\Desktop\sql-data-warehouse-project\datasets\source_erp\PX_CAT_G1V2.csv'
-    WITH (
-        FIRSTROW = 2,
-        FIELDTERMINATOR = ',',
-        TABLOCK
-    );
+        BULK INSERT bronze.erp_az112
+        FROM 'C:\Users\versh\Desktop\sql-data-warehouse-project\datasets\source_erp\CUST_AZ12.csv'
+        WITH (
+            FIRSTROW = 2,
+            FIELDTERMINATOR = ',',
+            TABLOCK
+        );
+        SET @end_time = GETDATE();
 
-    SELECT COUNT(*) FROM bronze.erp_px_cat_g1v2;
+        SELECT COUNT(*) FROM bronze.erp_az112;
+        PRINT '>> Load Duration: ' + CAST( DATEDIFF(second, @start_time, @end_time) as NVARCHAR) + ' secound';
+        PRINT '>> ------------------';
+      
+        PRINT '-----------------------------------------------------------------------';
+        PRINT 'Loading ERP Tables';
+        PRINT '-----------------------------------------------------------------------';
+
+        -- LOC_A101
+        SET @start_time = GETDATE();
+        TRUNCATE TABLE bronze.erp_loc_a101;
+
+        BULK INSERT bronze.erp_loc_a101
+        FROM 'C:\Users\versh\Desktop\sql-data-warehouse-project\datasets\source_erp\LOC_A101.csv'
+        WITH (
+            FIRSTROW = 2,
+            FIELDTERMINATOR = ',',
+            TABLOCK
+        );
+        SET @end_time = GETDATE();
+
+        SELECT COUNT(*) FROM bronze.erp_loc_a101;
+        PRINT '>> Load Duration: ' + CAST( DATEDIFF(second, @start_time, @end_time) as NVARCHAR) + ' secound';
+        PRINT '>> ------------------';
+
+
+        -- PX_CAT_G1V2
+        SET @start_time = GETDATE();
+        TRUNCATE TABLE bronze.erp_px_cat_g1v2;
+
+        BULK INSERT bronze.erp_px_cat_g1v2
+        FROM 'C:\Users\versh\Desktop\sql-data-warehouse-project\datasets\source_erp\PX_CAT_G1V2.csv'
+        WITH (
+            FIRSTROW = 2,
+            FIELDTERMINATOR = ',',
+            TABLOCK
+        );
+        SET @end_time = GETDATE();
+
+        SELECT COUNT(*) FROM bronze.erp_px_cat_g1v2;
+        PRINT '>> Load Duration: ' + CAST( DATEDIFF(second, @start_time, @end_time) as NVARCHAR) + ' secound';
+        PRINT '>> ------------------';
+        SET @batch_end_time = GETDATE();
+        PRINT '============================================================================='
+        PRINT 'Loading Bronze Layer is Completed';
+        PRINT '     - Total Load Duration: '+cast( DATEDIFF(second, @batch_start_time, @batch_end_time) as NVARCHAR) + ' secound';
+        PRINT '============================================================================='
+    END TRY
+    BEGIN CATCH
+
+        PRINT '============================================================================='
+        PRINT 'ERROR OCCURED DURING LOADING BRONZE LAYER'
+        PRINT 'ERROR Message' + ERROR_MESSAGE();
+        PRINT 'ERROR Message' + CAST (ERROR_NUMBER() as NVARCHAR);
+        PRINT '============================================================================='
+    END CATCH
 
 END
