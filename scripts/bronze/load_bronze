@@ -1,3 +1,20 @@
+/*
+=======================================================================================
+Stored Procedure: Load Bronze Layer (Source -> Bronze)
+=======================================================================================
+Script Purpose:
+	This stored procedure Ioads data into the • bronze•
+	It performs the following actions:
+		- Truncates the bronze tables before Ioading data schema from excel CSV files
+		- Uses the • BULK INSERT' command to Ioad data from csv Files to bronze tables.
+Parameters :
+	None.
+	This stored procedure does not accept any parameters or return any values.
+Usage Example:
+	EXEC bronze. Ioad bronze;
+=======================================================================================
+*/
+
 CREATE OR ALTER PROCEDURE bronze.load_bronze AS
 
 BEGIN
