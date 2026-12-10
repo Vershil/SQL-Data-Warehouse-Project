@@ -8,8 +8,8 @@ CREATE TABLE silver.crm_cust_info (
     cst_lastname NVARCHAR(50),
     cst_material_status NVARCHAR(50),
     cst_gndr NVARCHAR(50),
-    cst_create_date DATE
-    dwh_create_date DATETIME2 DEFAULT GETDATE()  
+    cst_create_date DATE,
+    dwh_create_date DATETIME2 DEFAULT GETDATE() 
 );
 
 
@@ -24,7 +24,7 @@ CREATE TABLE silver.crm_prd_info
     prd_cost     INT             NULL,
     prd_line     VARCHAR(50)     NULL,
     prd_start_dt DATETIME        NULL,
-    prd_end_dt   DATETIME        NULL
+    prd_end_dt   DATETIME        NULL,
     dwh_create_date DATETIME2 DEFAULT GETDATE()  
 );
 
@@ -42,7 +42,7 @@ CREATE TABLE silver.crm_sales_details
     sls_due_dt    INT             NULL,
     sls_sales     INT             NULL,
     sls_quantity  INT             NULL,
-    sls_price     INT             NULL
+    sls_price     INT             NULL,
     dwh_create_date DATETIME2 DEFAULT GETDATE()  
 );
 
@@ -54,7 +54,7 @@ CREATE TABLE silver.crp_az112
 (
     CID     NVARCHAR(50)    NOT NULL,
     BDATE   DATE            NULL,
-    GEN     NVARCHAR(50)    NULL
+    GEN     NVARCHAR(50)    NULL,
     dwh_create_date DATETIME2 DEFAULT GETDATE()  
 );
 
@@ -65,7 +65,7 @@ IF OBJECT_ID('silver.crp_loc_a101', 'U') IS NOT NULL
 CREATE TABLE silver.crp_loc_a101
 (
     CID     NVARCHAR(50)    NOT NULL,
-    CNTRY   NVARCHAR(50)    NULL
+    CNTRY   NVARCHAR(50)    NULL,
     dwh_create_date DATETIME2 DEFAULT GETDATE()  
 );
 
@@ -78,6 +78,6 @@ CREATE TABLE silver.crp_px_cat_g1v2
     ID              NVARCHAR(50)    NOT NULL,
     CAT             NVARCHAR(50)    NULL,
     SUBCAT          NVARCHAR(50)    NULL,
-    MAINTENANCE     NVARCHAR(50)    NULL
+    MAINTENANCE     NVARCHAR(50)    NULL,
     dwh_create_date DATETIME2 DEFAULT GETDATE()  
 );
