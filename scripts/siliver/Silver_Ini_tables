@@ -13,20 +13,24 @@ CREATE TABLE silver.crm_cust_info (
 );
 
 
-IF OBJECT_ID('silver.crm_prd_info', 'U') IS NOT NULL
+IF OBJECT_ID('silver.crm_prd_info', 'U') is not null
     DROP TABLE silver.crm_prd_info;
 
 CREATE TABLE silver.crm_prd_info
 (
     prd_id       INT             NOT NULL,
+    cat_id       NVARCHAR(50)    NOT NULL,
     prd_key      NVARCHAR(50)    NOT NULL,
-    prd_nm       NVARCHAR(255)   NULL,
+    prd_nm       NVARCHAR(50)   NULL,
     prd_cost     INT             NULL,
     prd_line     VARCHAR(50)     NULL,
-    prd_start_dt DATETIME        NULL,
-    prd_end_dt   DATETIME        NULL,
+    prd_start_dt DATE          NULL,
+    prd_end_dt   DATE        NULL,
     dwh_create_date DATETIME2 DEFAULT GETDATE()  
 );
+
+
+
 
 
 IF OBJECT_ID('silver.crm_sales_details', 'U') IS NOT NULL
