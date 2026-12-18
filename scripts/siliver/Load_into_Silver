@@ -145,3 +145,28 @@ SELECT
   FROM [DataWarehouse].[bronze].[erp_az12]
   order by 2 desc
 
+
+=================================================================================================================
+erp_loc_a101
+=================================================================================================================
+
+
+
+INSERT INTO [DataWarehouse].[silver].[erp_loc_a101]
+(
+        [CID]
+      ,[CNTRY]
+)
+
+
+SELECT  
+       REPLACE ([CID], '-','') cid
+      ,CASE WHEN TRIM(cntry) = 'DE' THEN 'Germany'
+            WHEN TRIM(cntry) IN ('US', 'USA') THEN 'United States'
+            WHEN TRIM(cntry) = '' OR cntry IS NULL THEN 'n/a'
+            ELSE TRIM(cntry)
+        END AS cntry
+  FROM [DataWarehouse].[bronze].[erp_loc_a101]
+
+
+
