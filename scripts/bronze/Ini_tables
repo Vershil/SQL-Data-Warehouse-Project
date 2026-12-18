@@ -44,10 +44,10 @@ CREATE TABLE bronze.crm_sales_details
 );
 
 
-IF OBJECT_ID('bronze.crp_az112', 'U') IS NOT NULL
-    DROP TABLE bronze.crp_az112;
+IF OBJECT_ID('bronze.crp_az12', 'U') IS NOT NULL
+    DROP TABLE bronze.crp_az12;
 
-CREATE TABLE bronze.crp_az112
+CREATE TABLE bronze.crp_az12
 (
     CID     NVARCHAR(50)    NOT NULL,
     BDATE   DATE            NULL,
