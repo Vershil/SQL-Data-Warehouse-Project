@@ -83,9 +83,9 @@ BEGIN
 
         -- CUST_AZ12
         SET @start_time = GETDATE();
-        TRUNCATE TABLE bronze.erp_az112;
+        TRUNCATE TABLE bronze.erp_az12;
 
-        BULK INSERT bronze.erp_az112
+        BULK INSERT bronze.erp_az12
         FROM 'C:\Users\versh\Desktop\sql-data-warehouse-project\datasets\source_erp\CUST_AZ12.csv'
         WITH (
             FIRSTROW = 2,
